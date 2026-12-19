@@ -56,14 +56,14 @@ export function PackagesSection({
                 Lựa chọn gói cước phù hợp nhu cầu sử dụng
               </h2>
               <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Băng thông linh hoạt cho học tập, làm việc trực tuyến, giải trí và hộ kinh doanh.
+                Gói cước thực tế tham khảo từ DigiShop VNPT — giá có thể thay đổi theo khu vực lắp đặt.
               </p>
             </div>
 
             <div
               role="tablist"
               aria-label="Lọc gói cước theo nhóm khách hàng"
-              className="inline-flex items-center p-1 bg-white border border-slate-200 rounded-lg self-start lg:self-auto"
+              className="inline-flex items-center p-1 bg-white border border-slate-200 rounded-lg self-start lg:self-auto max-w-full overflow-x-auto"
             >
               {SEGMENTS.map((tab) => {
                 const active = segment === tab.id;
@@ -178,14 +178,16 @@ export function PackagesSection({
                                   isHighlighted ? 'text-[#7DD3FC]' : 'text-[#0066B3]'
                                 }`}
                               >
-                                {pkg.download_speed}
+                                {pkg.download_speed >= 1000
+                                  ? pkg.download_speed / 1000
+                                  : pkg.download_speed}
                               </span>
                               <span
                                 className={`text-xs font-semibold ${
                                   isHighlighted ? 'text-sky-100' : 'text-slate-600'
                                 }`}
                               >
-                                Mbps
+                                {pkg.download_speed >= 1000 ? 'Gbps' : 'Mbps'}
                               </span>
                             </div>
                             <p
@@ -193,7 +195,10 @@ export function PackagesSection({
                                 isHighlighted ? 'text-sky-200/85' : 'text-slate-500'
                               }`}
                             >
-                              Xuống/lên: {pkg.download_speed}/{pkg.upload_speed}
+                              Xuống/lên:{' '}
+                              {pkg.download_speed >= 1000
+                                ? `${pkg.download_speed / 1000}/${pkg.upload_speed / 1000} Gbps`
+                                : `${pkg.download_speed}/${pkg.upload_speed}`}
                             </p>
                           </div>
 
@@ -415,7 +420,7 @@ export function PackagesSection({
                                   isHighlighted ? 'text-sky-200/85' : 'text-slate-500'
                                 }`}
                               >
-                                ~{pkg.download_speed * 30} GB / 30 ngày
+                                ~{Math.round(pkg.download_speed * 30)} GB / 30 ngày
                               </p>
                             </div>
 

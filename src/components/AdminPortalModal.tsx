@@ -1026,7 +1026,7 @@ export function AdminPortalModal({
                           </label>
                           <input
                             type="text"
-                            placeholder="VD: HOME-NET-5"
+                            placeholder="VD: HOME-3-MESH"
                             value={newPkg.package_code}
                             onChange={(e) =>
                               setNewPkg((prev) => ({ ...prev, package_code: e.target.value }))
@@ -1040,7 +1040,7 @@ export function AdminPortalModal({
                           </label>
                           <input
                             type="text"
-                            placeholder="VD: Home Net 5+"
+                            placeholder="VD: HOME 3 (Mesh)"
                             value={newPkg.package_name}
                             onChange={(e) =>
                               setNewPkg((prev) => ({ ...prev, package_name: e.target.value }))
