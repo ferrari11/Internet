@@ -1,0 +1,6 @@
+{
+  "name": "VNPT Fiber Internet",
+  "description": "Trang giới thiệu, tư vấn và đăng ký lắp đặt dịch vụ Internet cáp quang VNPT tại Việt Nam, tích hợp quản lý gói cước và lưu trữ khách hàng tiềm năng qua Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
