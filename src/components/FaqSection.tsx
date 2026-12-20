@@ -4,7 +4,7 @@ import { ScrollReveal } from './ScrollReveal.tsx';
 
 const FAQ_ITEMS = [
   {
-    question: 'Lắp đặt Internet VNPT cần giấy tờ gì?',
+    question: 'Lắp đặt Internet cáp quang cần giấy tờ gì?',
     answer:
       'Đối với khách hàng cá nhân / hộ gia đình: cần Căn cước công dân (CCCD) gắn chip bản gốc hoặc ảnh chụp rõ nét để làm hợp đồng điện tử. Đối với doanh nghiệp / hộ kinh doanh: cần Giấy phép đăng ký kinh doanh và CCCD người đại diện (hoặc giấy ủy quyền).',
   },

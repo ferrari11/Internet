@@ -48,7 +48,7 @@ export function FinalCtaAndFooter({
                   Đăng ký trực tuyến · Kiểm tra hạ tầng nhanh chóng
                 </p>
                 <h2 className="text-[22px] sm:text-2xl lg:text-[26px] font-bold tracking-tight text-white leading-snug">
-                  Sẵn sàng lắp đặt Internet cáp quang VNPT?
+                  Sẵn sàng lắp đặt Internet cáp quang?
                 </h2>
                 <p className="mt-2 text-[15px] sm:text-sm text-sky-100/90 leading-relaxed">
                   Gửi thông tin ngay để được tư vấn gói cước phù hợp cho gia đình, hộ kinh doanh
@@ -159,7 +159,7 @@ export function FinalCtaAndFooter({
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-sky-200/70">
-            <p>© {new Date().getFullYear()} Internet Cáp Quang. Kênh tư vấn &amp; đăng ký lắp đặt VNPT trực tuyến.</p>
+            <p>© {new Date().getFullYear()} Internet Cáp Quang. Kênh tư vấn &amp; đăng ký lắp đặt mạng internet trực tuyến.</p>
           </div>
         </div>
       </footer>
