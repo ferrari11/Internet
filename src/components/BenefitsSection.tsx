@@ -101,21 +101,21 @@ export function BenefitsSection({ onExplorePackages, onRegisterClick }: Benefits
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <section id="gioi-thieu" className="py-16 sm:py-20 lg:py-24 bg-white scroll-mt-20">
+    <section id="gioi-thieu" className="py-8 sm:py-10 lg:py-10 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-7">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#0066B3] mb-2">Lợi ích dịch vụ</p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#003B71] leading-snug">
+              <p className="text-xs sm:text-sm font-medium text-[#0066B3] mb-1">Lợi ích dịch vụ</p>
+              <h2 className="text-2xl sm:text-3xl lg:text-[30px] font-bold tracking-tight text-[#003B71] leading-tight">
                 Giải pháp kết nối cáp quang trọn vẹn cho mọi không gian
               </h2>
             </div>
             <button
               type="button"
               onClick={onExplorePackages}
-              className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#003B71] border border-slate-300 hover:border-[#0066B3] hover:text-[#0066B3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#003B71] border border-slate-300 hover:border-[#0066B3] hover:text-[#0066B3] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Khám phá bảng gói cước</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -124,13 +124,13 @@ export function BenefitsSection({ onExplorePackages, onRegisterClick }: Benefits
         </ScrollReveal>
 
         {/* 4-Column Photographic Showcase Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-12">
           {SHOWCASE_CARDS.map((card, idx) => (
             <ScrollReveal key={card.id} delayMs={idx * 95} className="h-full">
               <article
                 className="h-full group bg-[#F7FAFC] rounded-xl overflow-hidden border border-slate-200/90 hover:border-[#0066B3]/45 transition-colors flex flex-col"
               >
-              <div className="aspect-[16/10] w-full overflow-hidden bg-[#E6F1FA]">
+              <div className="aspect-[16/9] w-full overflow-hidden bg-[#E6F1FA]">
                 {!failedImages[card.id] ? (
                   <img
                     src={card.image}
@@ -151,16 +151,16 @@ export function BenefitsSection({ onExplorePackages, onRegisterClick }: Benefits
                 )}
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <p className="text-xs font-medium text-[#0066B3] mb-1.5">{card.kicker}</p>
-                  <h3 className="text-base font-semibold text-[#003B71] leading-snug">
+                  <p className="text-xs font-medium text-[#0066B3] mb-1">{card.kicker}</p>
+                  <h3 className="text-[15px] font-semibold text-[#003B71] leading-snug">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{card.description}</p>
+                  <p className="mt-1.5 text-[13px] text-slate-600 leading-relaxed">{card.description}</p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/80">
+                <div className="pt-2.5 border-t border-slate-200/80">
                   <button
                     type="button"
                     onClick={() =>
