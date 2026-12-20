@@ -9,7 +9,7 @@ export function VnptLogo({ inverted = false, className = '' }: VnptLogoProps) {
   const textColor = inverted ? 'text-white' : 'text-[#003B71]';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+    <span className={`group inline-flex items-center gap-1.5 sm:gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
       <svg
         width="32"
         height="32"
@@ -17,7 +17,7 @@ export function VnptLogo({ inverted = false, className = '' }: VnptLogoProps) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="w-6 h-6 min-[380px]:w-7 min-[380px]:h-7 sm:w-8 sm:h-8 shrink-0 hover-icon-pop"
       >
         <circle cx="18" cy="18" r="16.5" stroke={primaryFill} strokeWidth="2.2" />
         <path
@@ -29,7 +29,7 @@ export function VnptLogo({ inverted = false, className = '' }: VnptLogoProps) {
           fill={accentFill}
         />
       </svg>
-      <span className={`text-xl font-bold tracking-tight leading-none ${textColor}`}>
+      <span className={`text-[13px] min-[380px]:text-sm sm:text-base lg:text-xl font-bold tracking-tight leading-none ${textColor}`}>
         INTERNET CÁP QUANG
       </span>
     </span>

@@ -43,20 +43,20 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
       </div>
 
       {/* Hero Content + Integrated 3D Orbiting Device Showcase */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8 sm:pt-9 sm:pb-10 lg:pt-11 lg:pb-11">
-        <div className="max-w-xl lg:max-w-[600px]">
-          <p className="text-xs sm:text-sm font-medium text-[#0066B3] mb-2.5">
-            Internet Cáp Quang · Giải pháp kết nối gia đình &amp; doanh nghiệp
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-7 sm:pt-9 sm:pb-10 lg:pt-11 lg:pb-11">
+        <div className="max-w-xl lg:max-w-[680px]">
+          <p className="text-[13px] sm:text-sm font-medium text-[#0066B3] mb-2">
+            Lắp đặt nhanh cho gia đình &amp; doanh nghiệp
           </p>
 
-          <h1 className="text-[clamp(1.9rem,3.4vw,2.95rem)] font-bold leading-[1.14] tracking-[-0.025em] text-[#003B71]">
-            <span className="block">Internet Cáp Quang –</span>
-            <span className="block text-[#0066B3]">Kết nối không giới hạn</span>
+          <h1 className="text-[clamp(1.65rem,7vw,2.85rem)] font-bold leading-[1.2] tracking-[-0.025em] text-[#003B71]">
+            <span className="block lg:whitespace-nowrap">Internet cáp quang tốc độ cao</span>
+            <span className="block text-[#0066B3]">Ổn định mỗi ngày</span>
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700 max-w-lg">
-            Trải nghiệm Internet cáp quang tốc độ cao, kết nối ổn định cho mọi nhu cầu học tập, làm
-            việc và giải trí.
+          <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-slate-700 max-w-lg">
+            Đáp ứng tốt nhu cầu học tập, làm việc tại nhà, giải trí và kinh doanh. Tư vấn đúng gói
+            cước, khảo sát và lắp đặt tận nơi.
           </p>
 
           {/* Primary & Secondary CTAs */}
@@ -64,16 +64,16 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
             <button
               type="button"
               onClick={() => onRegisterClick('hero_primary_cta')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-[15px] font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+              className="group hover-btn inline-flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[44px] px-6 py-3 text-[15px] font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] rounded-lg whitespace-nowrap cursor-pointer"
             >
               <span>Đăng ký lắp đặt</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 hover-arrow" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={onViewPackagesClick}
-              className="inline-flex items-center justify-center px-6 py-3 text-sm sm:text-[15px] font-semibold text-[#003B71] bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+              className="hover-btn inline-flex items-center justify-center min-h-[48px] sm:min-h-[44px] px-6 py-3 text-[15px] font-semibold text-[#003B71] bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#0066B3]/50 rounded-lg whitespace-nowrap cursor-pointer"
             >
               Xem bảng gói cước
             </button>
@@ -93,12 +93,12 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
           )}
 
           {/* Clean unboxed typographic trust anchors */}
-          <div className="mt-5 pt-3.5 border-t border-slate-300/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm font-medium text-slate-600">
-            <span>Hạ tầng cáp quang đồng bộ</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
+          <div className="mt-5 pt-3.5 border-t border-slate-300/70 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1.5 sm:gap-x-3.5 text-[13px] sm:text-sm font-medium text-slate-600">
+            <span>Hạ tầng cáp quang VNPT</span>
+            <span aria-hidden="true" className="hidden sm:inline text-slate-300">·</span>
             <span>Tư vấn &amp; khảo sát miễn phí</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
-            
+            <span aria-hidden="true" className="hidden sm:inline text-slate-300">·</span>
+            <span>Hỗ trợ lắp đặt tận nơi</span>
           </div>
         </div>
 

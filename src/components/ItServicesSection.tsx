@@ -16,7 +16,7 @@ interface ItServicesSectionProps {
 
 function InvoiceIllustration() {
   return (
-    <svg viewBox="0 0 120 96" className="w-24 h-20 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 120 96" className="w-20 h-16 sm:w-24 sm:h-20 shrink-0 hover-icon-pop" aria-hidden="true">
       <defs>
         <linearGradient id="invPaper" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#FFFFFF" />
@@ -79,7 +79,7 @@ function InvoiceIllustration() {
 
 function SignatureIllustration() {
   return (
-    <svg viewBox="0 0 120 96" className="w-24 h-20 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 120 96" className="w-20 h-16 sm:w-24 sm:h-20 shrink-0 hover-icon-pop" aria-hidden="true">
       <defs>
         <linearGradient id="caShield" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#0066B3" />
@@ -130,39 +130,39 @@ function SignatureIllustration() {
 
 const INVOICE_FEATURES = [
   {
-    title: 'Khởi tạo, phát hành & gửi hóa đơn tức thì',
-    detail: 'Lập hóa đơn trực tuyến, gửi tự động qua email và hỗ trợ khách hàng tra cứu nhanh mọi lúc.',
+    title: 'Lập, phát hành và gửi hóa đơn trực tuyến',
+    detail: 'Xuất hóa đơn nhanh trên web, gửi tự động qua email để khách hàng tra cứu bất cứ lúc nào.',
   },
   {
-    title: 'Hỗ trợ hóa đơn khởi tạo từ máy tính tiền',
-    detail: 'Đáp ứng tốt cho cửa hàng bán lẻ, nhà hàng, quán ăn, siêu thị mini và hộ kinh doanh kê khai.',
+    title: 'Hỗ trợ hóa đơn từ máy tính tiền',
+    detail: 'Dùng tốt cho cửa hàng bán lẻ, quán ăn, nhà hàng, siêu thị mini và hộ kinh doanh.',
   },
   {
-    title: 'Tích hợp linh hoạt phần mềm bán hàng & kế toán',
-    detail: 'Kết nối thuận tiện với phần mềm kế toán, quản trị doanh nghiệp và hệ thống quản lý bán hàng.',
+    title: 'Kết nối phần mềm bán hàng & kế toán',
+    detail: 'Tích hợp sẵn với nhiều phần mềm kế toán và quản lý bán hàng phổ biến hiện nay.',
   },
   {
-    title: 'Lưu trữ an toàn, quản trị phân quyền rõ ràng',
-    detail: 'Dễ dàng tổng hợp, đối soát lịch sử phát hành và trích xuất dữ liệu phục vụ báo cáo định kỳ.',
+    title: 'Lưu trữ an toàn, dễ xuất báo cáo',
+    detail: 'Phân quyền người dùng rõ ràng, tra soát lịch sử phát hành và xuất file báo cáo thuận tiện.',
   },
 ];
 
 const SIGNATURE_FEATURES = [
   {
-    title: 'Kê khai thuế, BHXH, hải quan & ký hóa đơn điện tử',
-    detail: 'Một chữ ký số phục vụ đồng bộ các thủ tục hành chính công và giao dịch điện tử của đơn vị.',
+    title: 'Kê khai thuế, BHXH, hải quan & ký hóa đơn',
+    detail: 'Một chữ ký số dùng chung cho các thủ tục hành chính công và giao dịch điện tử.',
   },
   {
-    title: 'Linh hoạt giữa USB Token & ký số từ xa SmartCA',
-    detail: 'Tùy chọn VNPT-CA (USB Token) cho bộ phận kế toán hoặc VNPT SmartCA ký nhanh ngay trên điện thoại.',
+    title: 'Chọn USB Token hoặc SmartCA trên điện thoại',
+    detail: 'Kế toán có thể dùng VNPT-CA (USB Token), chủ hộ có thể ký nhanh qua ứng dụng VNPT SmartCA.',
   },
   {
-    title: 'Ký kết hợp đồng & văn bản trực tuyến mọi nơi',
-    detail: 'Rút ngắn thời gian in ấn, luân chuyển giấy tờ khi làm việc với đối tác, nhà cung cấp và khách hàng.',
+    title: 'Ký hợp đồng và văn bản từ xa',
+    detail: 'Không cần in ấn hay chuyển phát giấy tờ khi làm việc với đối tác và khách hàng.',
   },
   {
-    title: 'Hỗ trợ cấp mới, gia hạn & cài đặt tận nơi',
-    detail: 'Nhân viên VNPT hướng dẫn hồ sơ nhanh gọn, hỗ trợ kỹ thuật trong suốt thời gian sử dụng.',
+    title: 'Hỗ trợ hồ sơ, gia hạn & cài đặt tận nơi',
+    detail: 'Nhân viên tư vấn hướng dẫn thủ tục gọn nhẹ, kỹ thuật viên hỗ trợ cài đặt khi bàn giao.',
   },
 ];
 
@@ -171,28 +171,27 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
     <section
       id="dich-vu-cntt"
       aria-label="Dịch vụ Công nghệ thông tin VNPT cho Doanh nghiệp và Hộ kinh doanh"
-      className="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80 scroll-mt-20"
+      className="py-12 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <ScrollReveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#0066B3] mb-2">
+              <p className="text-[13px] sm:text-sm font-medium text-[#0066B3] mb-1.5 sm:mb-2">
                 Dịch vụ Công nghệ thông tin VNPT
               </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#003B71] leading-snug">
+              <h2 className="text-[22px] sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#003B71] leading-snug">
                 Hóa đơn điện tử &amp; Chữ ký số cho Doanh nghiệp và Hộ kinh doanh
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                Bên cạnh đường truyền Internet cáp quang ổn định, VNPT cung cấp trọn bộ giải pháp
-                số hóa chứng từ và xác thực điện tử giúp doanh nghiệp, cửa hàng và hộ kinh doanh
-                vận hành thuận tiện, minh bạch và tiết kiệm thời gian.
+              <p className="mt-2.5 sm:mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+                Ngoài đường truyền Internet, chúng tôi hỗ trợ đăng ký trọn bộ hóa đơn điện tử và
+                chữ ký số VNPT cho doanh nghiệp, cửa hàng và hộ kinh doanh.
               </p>
             </div>
 
-            <p className="text-xs sm:text-sm font-medium text-slate-500 whitespace-nowrap">
-              Triển khai đồng bộ · Hỗ trợ kỹ thuật tại địa bàn
+            <p className="text-[13px] sm:text-sm font-medium text-slate-500 sm:whitespace-nowrap">
+              Hỗ trợ hồ sơ &amp; cài đặt tận nơi
             </p>
           </div>
         </ScrollReveal>
@@ -201,25 +200,25 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           {/* Card 01: Hóa đơn điện tử VNPT Invoice */}
           <ScrollReveal className="h-full">
-            <article className="h-full rounded-xl bg-[#F5F9FC] border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between">
+            <article className="group hover-lift h-full rounded-xl bg-[#F5F9FC] border border-slate-200/90 hover:border-[#0066B3]/45 p-5 sm:p-8 flex flex-col justify-between">
               <div>
-                <div className="flex items-start justify-between gap-4 pb-6 border-b border-slate-200/80">
+                <div className="flex flex-col-reverse sm:flex-row items-start justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-slate-200/80">
                   <div>
                     <p className="text-xs font-semibold text-[#0066B3] tabular-nums">
                       01 · VNPT Invoice
                     </p>
-                    <h3 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[#003B71] leading-snug">
+                    <h3 className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[#003B71] leading-snug">
                       Hóa đơn điện tử VNPT
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      Giải pháp phát hành, quản lý và lưu trữ hóa đơn điện tử toàn diện trên nền
-                      tảng trực tuyến cho doanh nghiệp và hộ kinh doanh.
+                      Phát hành, quản lý và lưu trữ hóa đơn điện tử trực tuyến cho doanh nghiệp và
+                      hộ kinh doanh.
                     </p>
                   </div>
                   <InvoiceIllustration />
                 </div>
 
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-5 sm:mt-6 space-y-3.5 sm:space-y-4">
                   {INVOICE_FEATURES.map((feat) => (
                     <li key={feat.title} className="flex items-start gap-3">
                       <span className="mt-0.5 w-5 h-5 rounded-md bg-[#0066B3]/10 text-[#0066B3] inline-flex items-center justify-center shrink-0">
@@ -238,17 +237,17 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
                 </ul>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-xs text-slate-500 leading-relaxed">
+              <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+                <p className="text-[13px] sm:text-xs text-slate-500 leading-relaxed">
                   Phù hợp: <strong className="font-semibold text-[#003B71]">Doanh nghiệp, cửa hàng &amp; Hộ kinh doanh</strong>
                 </p>
                 <button
                   type="button"
                   onClick={() => onSelectItService('CNTT_VNPT_INVOICE', 'Doanh nghiệp nhỏ')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="hover-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[42px] px-5 py-2.5 text-[15px] sm:text-sm font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Tư vấn Hóa đơn điện tử</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 hover-arrow" aria-hidden="true" />
                 </button>
               </div>
             </article>
@@ -256,14 +255,14 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
 
           {/* Card 02: Chữ ký số VNPT-CA & VNPT SmartCA */}
           <ScrollReveal delayMs={95} className="h-full">
-            <article className="h-full rounded-xl bg-[#F5F9FC] border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between">
+            <article className="group hover-lift h-full rounded-xl bg-[#F5F9FC] border border-slate-200/90 hover:border-[#0066B3]/45 p-5 sm:p-8 flex flex-col justify-between">
               <div>
-                <div className="flex items-start justify-between gap-4 pb-6 border-b border-slate-200/80">
+                <div className="flex flex-col-reverse sm:flex-row items-start justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-slate-200/80">
                   <div>
                     <p className="text-xs font-semibold text-[#0066B3] tabular-nums">
                       02 · VNPT-CA / SmartCA
                     </p>
-                    <h3 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[#003B71] leading-snug">
+                    <h3 className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[#003B71] leading-snug">
                       Chữ ký số VNPT-CA &amp; SmartCA
                     </h3>
                     <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -274,7 +273,7 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
                   <SignatureIllustration />
                 </div>
 
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-5 sm:mt-6 space-y-3.5 sm:space-y-4">
                   {SIGNATURE_FEATURES.map((feat) => (
                     <li key={feat.title} className="flex items-start gap-3">
                       <span className="mt-0.5 w-5 h-5 rounded-md bg-[#0066B3]/10 text-[#0066B3] inline-flex items-center justify-center shrink-0">
@@ -293,17 +292,17 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
                 </ul>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-xs text-slate-500 leading-relaxed">
+              <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+                <p className="text-[13px] sm:text-xs text-slate-500 leading-relaxed">
                   Phù hợp: <strong className="font-semibold text-[#003B71]">Doanh nghiệp, kế toán &amp; Hộ kinh doanh</strong>
                 </p>
                 <button
                   type="button"
                   onClick={() => onSelectItService('CNTT_VNPT_CA', 'Doanh nghiệp nhỏ')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="hover-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[42px] px-5 py-2.5 text-[15px] sm:text-sm font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Tư vấn Chữ ký số</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 hover-arrow" aria-hidden="true" />
                 </button>
               </div>
             </article>
@@ -311,13 +310,13 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
         </div>
 
         {/* Tailored Deployment Strip: Doanh nghiệp vs Hộ kinh doanh */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <ScrollReveal>
-            <div className="h-full rounded-xl border border-slate-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="group hover-lift h-full rounded-xl border border-slate-200 hover:border-[#0066B3]/45 bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold text-[#0066B3]">Dành cho Doanh nghiệp</p>
                 <h4 className="mt-1 text-base font-semibold text-[#003B71]">
-                  Triển khai đồng bộ Internet Fiber + Hóa đơn điện tử + Chữ ký số
+                  Đăng ký cùng lúc Internet cáp quang, Hóa đơn điện tử và Chữ ký số
                 </h4>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                   Tư vấn số lượng hóa đơn theo quy mô, cấp mới hoặc gia hạn VNPT-CA và hỗ trợ xuất
@@ -327,33 +326,33 @@ export function ItServicesSection({ onSelectItService }: ItServicesSectionProps)
               <button
                 type="button"
                 onClick={() => onSelectItService('CNTT_COMBO_DN', 'Doanh nghiệp nhỏ')}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#0066B3] bg-[#EDF5FC] hover:bg-[#DFEEF9] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
+                className="hover-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2.5 text-sm font-semibold text-[#0066B3] bg-[#EDF5FC] hover:bg-[#DFEEF9] rounded-lg whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
               >
                 <span>Nhận báo giá DN</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 hover-arrow" aria-hidden="true" />
               </button>
             </div>
           </ScrollReveal>
 
           <ScrollReveal delayMs={90}>
-            <div className="h-full rounded-xl border border-slate-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="group hover-lift h-full rounded-xl border border-slate-200 hover:border-[#0066B3]/45 bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold text-[#0066B3]">Dành cho Hộ kinh doanh</p>
                 <h4 className="mt-1 text-base font-semibold text-[#003B71]">
                   Gọn nhẹ với Hóa đơn từ máy tính tiền &amp; SmartCA trên điện thoại
                 </h4>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                  Phù hợp cửa hàng, quán ăn, tạp hóa, hiệu thuốc — dễ thao tác tại quầy thu ngân,
-                  không cần mang USB Token và được hướng dẫn trực tiếp khi triển khai.
+                  Phù hợp cửa hàng, quán ăn, tạp hóa, hiệu thuốc. Dễ dùng tại quầy thu ngân, không
+                  cần cắm USB Token và có người hướng dẫn trực tiếp khi cài đặt.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onSelectItService('CNTT_COMBO_HKD', 'Hộ kinh doanh')}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#0066B3] bg-[#EDF5FC] hover:bg-[#DFEEF9] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
+                className="hover-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2.5 text-sm font-semibold text-[#0066B3] bg-[#EDF5FC] hover:bg-[#DFEEF9] rounded-lg whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
               >
                 <span>Tư vấn hộ kinh doanh</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 hover-arrow" aria-hidden="true" />
               </button>
             </div>
           </ScrollReveal>

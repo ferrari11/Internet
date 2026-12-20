@@ -59,8 +59,7 @@ export function LegalModal({ mode, onClose }: LegalModalProps) {
               </p>
               <p>
                 <strong>4. Quyền của khách hàng:</strong> Bạn có quyền yêu cầu tra cứu, chỉnh sửa
-                hoặc xóa thông tin đăng ký bất kỳ lúc nào qua Hotline hoặc email hỗ trợ tại phần
-                chân trang.
+                hoặc xóa thông tin đăng ký bất kỳ lúc nào qua Hotline tư vấn tại phần chân trang.
               </p>
             </>
           ) : (

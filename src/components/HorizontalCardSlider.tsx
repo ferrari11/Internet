@@ -512,20 +512,6 @@ export function HorizontalCardSlider({
       onPointerLeave={handleMouseLeave}
       className="relative"
     >
-      {/* Subtle left/right overflow gradient cues */}
-      {metrics.hasOverflow && metrics.canScrollPrev && (
-        <div
-          aria-hidden="true"
-          className={`hidden md:block pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r ${edgeFadeBgClass} to-transparent z-10`}
-        />
-      )}
-      {metrics.hasOverflow && metrics.canScrollNext && (
-        <div
-          aria-hidden="true"
-          className={`hidden md:block pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l ${edgeFadeBgClass} to-transparent z-10`}
-        />
-      )}
-
       {/* Horizontal Card Track */}
       <div
         ref={trackRef}
@@ -547,19 +533,19 @@ export function HorizontalCardSlider({
 
       {/* Horizontal Navigation Controls (visible automatically whenever cards exceed viewport width) */}
       {metrics.hasOverflow && (
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-slate-500 tabular-nums">
+        <div className="mt-4 sm:mt-3.5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[13px] sm:text-sm text-slate-500 tabular-nums">
             {isAutoActive ? 'Tự động trượt ngang' : 'Trượt ngang để xem thêm'} ·{' '}
             <span className="font-medium text-[#003B71]">{itemCount} gói cước</span>
           </p>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => scrollByCards(-1)}
               disabled={!metrics.canScrollPrev}
               aria-label={`Trượt sang trái trong ${ariaLabel}`}
-              className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#EDF5FC] disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="hover-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#EDF5FC] disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -575,8 +561,8 @@ export function HorizontalCardSlider({
                     aria-selected={active}
                     aria-label={`Chuyển đến nhóm thẻ ${stopIdx + 1}`}
                     onClick={() => scrollToStop(stopIdx)}
-                    className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
-                      active ? 'w-6 bg-[#0066B3]' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                    className={`h-2.5 sm:h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                      active ? 'w-6 bg-[#0066B3]' : 'w-2.5 sm:w-2 bg-slate-300 hover:bg-slate-400'
                     }`}
                   />
                 );
@@ -588,7 +574,7 @@ export function HorizontalCardSlider({
               onClick={() => scrollByCards(1)}
               disabled={!metrics.canScrollNext}
               aria-label={`Trượt sang phải trong ${ariaLabel}`}
-              className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#EDF5FC] disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="hover-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#EDF5FC] disabled:opacity-40 disabled:pointer-events-none inline-flex items-center justify-center cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -603,7 +589,7 @@ export function HorizontalCardSlider({
                   : `Tạm dừng tự động trượt ngang ${ariaLabel}`
               }
               title={isUserPaused ? 'Bật tự động trượt ngang' : 'Tạm dừng tự động trượt ngang'}
-              className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-[#0066B3] hover:border-[#0066B3]/50 hover:bg-[#EDF5FC] inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="hover-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-[#0066B3] hover:border-[#0066B3]/50 hover:bg-[#EDF5FC] inline-flex items-center justify-center cursor-pointer"
             >
               {isUserPaused ? (
                 <Play className="w-3.5 h-3.5 text-[#0066B3]" />

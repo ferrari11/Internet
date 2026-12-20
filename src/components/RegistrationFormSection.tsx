@@ -268,21 +268,21 @@ export function RegistrationFormSection({
   const telHref = `tel:${hotline.replace(/\s+/g, '')}`;
 
   return (
-    <section id="dang-ky" ref={sectionRef} className="py-8 sm:py-10 lg:py-10 bg-white scroll-mt-20">
+    <section id="dang-ky" ref={sectionRef} className="py-10 sm:py-11 lg:py-10 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Column: Consultation Assurance & Selected Package Summary */}
           <ScrollReveal className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs sm:text-sm font-medium text-[#0066B3] mb-1">
+              <p className="text-[13px] sm:text-sm font-medium text-[#0066B3] mb-1">
                 Đăng ký lắp đặt trực tuyến
               </p>
-              <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-[#003B71] leading-tight">
+              <h2 className="text-[22px] sm:text-2xl lg:text-[26px] font-bold tracking-tight text-[#003B71] leading-snug">
                 Nhận tư vấn gói cước &amp; kiểm tra hạ tầng miễn phí
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-snug">
-                Để lại thông tin bên cạnh, chuyên viên VNPT sẽ liên hệ tư vấn gói cước phù hợp và
-                xác nhận ưu đãi hiện hành tại khu vực của bạn.
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed sm:leading-snug">
+                Để lại thông tin bên cạnh, nhân viên tư vấn sẽ gọi lại xác nhận gói cước phù hợp
+                và ưu đãi đang áp dụng tại khu vực của bạn.
               </p>
 
               {/* Visual Home Wi-Fi Coverage Illustration */}
@@ -297,7 +297,7 @@ export function RegistrationFormSection({
                 </div>
                 <div className="px-4 py-2.5 text-xs text-slate-600 leading-snug">
                   <strong className="font-semibold text-[#003B71]">Khảo sát &amp; tư vấn lắp đặt:</strong>{' '}
-                  Gợi ý vị trí đặt Router và mở rộng Wi-Fi Mesh tối ưu cho từng phòng.
+                  Gợi ý vị trí đặt Router và mở rộng Wi-Fi Mesh phù hợp cho từng phòng.
                 </div>
               </div>
 
@@ -318,7 +318,9 @@ export function RegistrationFormSection({
                   <p className="mt-1 text-xs text-slate-600 truncate" title={selectedPkgObj.equipment}>
                     {selectedPkgObj.segment === 'SIM'
                       ? `Data ${selectedPkgObj.download_speed} GB/ngày`
-                      : `Tốc độ ${selectedPkgObj.download_speed} Mbps`}{' '}
+                      : selectedPkgObj.download_speed >= 1000
+                        ? `Tốc độ ${selectedPkgObj.download_speed / 1000} Gbps`
+                        : `Tốc độ ${selectedPkgObj.download_speed} Mbps`}{' '}
                     · {selectedPkgObj.equipment}
                   </p>
                 </div>
@@ -357,7 +359,7 @@ export function RegistrationFormSection({
 
           {/* Right Column: Registration Form */}
           <ScrollReveal delayMs={90} className="lg:col-span-7 flex">
-            <div className="w-full bg-[#F7FAFC] rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-center">
+            <div className="w-full bg-[#F7FAFC] rounded-xl border border-slate-200 p-4 sm:p-6 flex flex-col justify-center">
               <form onSubmit={handleSubmit} noValidate aria-label="Form đăng ký lắp đặt Internet VNPT">
                 <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-bold text-[#003B71]">Thông tin đăng ký lắp đặt</h3>
@@ -408,7 +410,7 @@ export function RegistrationFormSection({
                           )}
                         </p>
                         <p className="text-xs text-emerald-800/90 mt-0.5">
-                          Chuyên viên VNPT sẽ sớm liên hệ xác nhận. Bạn có thể tiếp tục đăng ký thêm bên dưới.
+                          Nhân viên tư vấn sẽ sớm liên hệ xác nhận. Bạn có thể tiếp tục đăng ký thêm bên dưới.
                         </p>
                       </div>
                     </div>
@@ -453,7 +455,7 @@ export function RegistrationFormSection({
                         onChange={(e) => updateField('full_name', e.target.value)}
                         aria-invalid={Boolean(fieldErrors.full_name)}
                         aria-describedby={fieldErrors.full_name ? 'err-full-name' : undefined}
-                        className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors ${
+                        className={`w-full min-h-[44px] sm:min-h-[40px] rounded-lg border px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors ${
                           fieldErrors.full_name
                             ? 'border-red-500 bg-red-50/40'
                             : 'border-slate-300 focus:border-[#0066B3]'
@@ -486,7 +488,7 @@ export function RegistrationFormSection({
                         onChange={(e) => updateField('phone', e.target.value)}
                         aria-invalid={Boolean(fieldErrors.phone)}
                         aria-describedby={fieldErrors.phone ? 'err-phone' : undefined}
-                        className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 tabular-nums transition-colors ${
+                        className={`w-full min-h-[44px] sm:min-h-[40px] rounded-lg border px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 tabular-nums transition-colors ${
                           fieldErrors.phone
                             ? 'border-red-500 bg-red-50/40'
                             : 'border-slate-300 focus:border-[#0066B3]'
@@ -515,7 +517,7 @@ export function RegistrationFormSection({
                         onChange={(e) => updateField('province', e.target.value)}
                         aria-invalid={Boolean(fieldErrors.province)}
                         aria-describedby={fieldErrors.province ? 'err-province' : undefined}
-                        className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[#0B1F3A] bg-white transition-colors ${
+                        className={`w-full min-h-[44px] sm:min-h-[40px] rounded-lg border px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white transition-colors ${
                           fieldErrors.province
                             ? 'border-red-500 bg-red-50/40'
                             : 'border-slate-300 focus:border-[#0066B3]'
@@ -550,7 +552,7 @@ export function RegistrationFormSection({
                         placeholder="Ví dụ: Phường Bến Nghé, Quận 1"
                         value={formData.ward}
                         onChange={(e) => updateField('ward', e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 focus:border-[#0066B3] px-3.5 py-2 text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors"
+                        className="w-full min-h-[44px] sm:min-h-[40px] rounded-lg border border-slate-300 focus:border-[#0066B3] px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors"
                       />
                     </div>
 
@@ -573,7 +575,7 @@ export function RegistrationFormSection({
                         onChange={(e) => updateField('installation_address', e.target.value)}
                         aria-invalid={Boolean(fieldErrors.installation_address)}
                         aria-describedby={fieldErrors.installation_address ? 'err-address' : undefined}
-                        className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors ${
+                        className={`w-full min-h-[44px] sm:min-h-[40px] rounded-lg border px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors ${
                           fieldErrors.installation_address
                             ? 'border-red-500 bg-red-50/40'
                             : 'border-slate-300 focus:border-[#0066B3]'
@@ -602,7 +604,7 @@ export function RegistrationFormSection({
                         onChange={(e) => updateField('package_code', e.target.value)}
                         aria-invalid={Boolean(fieldErrors.package_code)}
                         aria-describedby={fieldErrors.package_code ? 'err-package' : undefined}
-                        className={`w-full rounded-lg border px-3.5 py-2 text-sm text-[#0B1F3A] bg-white transition-colors ${
+                        className={`w-full min-h-[44px] sm:min-h-[40px] rounded-lg border px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white transition-colors ${
                           fieldErrors.package_code
                             ? 'border-red-500 bg-red-50/40'
                             : 'border-slate-300 focus:border-[#0066B3]'
@@ -615,7 +617,9 @@ export function RegistrationFormSection({
                               {pkg.package_name} (
                               {pkg.segment === 'SIM'
                                 ? `${pkg.download_speed} GB/ngày`
-                                : `${pkg.download_speed} Mbps`}{' '}
+                                : pkg.download_speed >= 1000
+                                  ? `${pkg.download_speed / 1000} Gbps`
+                                  : `${pkg.download_speed} Mbps`}{' '}
                               - {formatVndPrice(pkg.monthly_price)}/tháng)
                             </option>
                           ))}
@@ -649,7 +653,7 @@ export function RegistrationFormSection({
                         name="customer_type"
                         value={formData.customer_type}
                         onChange={(e) => updateField('customer_type', e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 focus:border-[#0066B3] px-3.5 py-2 text-sm text-[#0B1F3A] bg-white transition-colors"
+                        className="w-full min-h-[44px] sm:min-h-[40px] rounded-lg border border-slate-300 focus:border-[#0066B3] px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white transition-colors"
                       >
                         {CUSTOMER_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -674,13 +678,13 @@ export function RegistrationFormSection({
                         placeholder="Ví dụ: Khung giờ thuận tiện nghe máy, nhà có 3 tầng cần tư vấn thêm Wi-Fi Mesh..."
                         value={formData.note}
                         onChange={(e) => updateField('note', e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 focus:border-[#0066B3] px-3.5 py-2 text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors"
+                        className="w-full rounded-lg border border-slate-300 focus:border-[#0066B3] px-3.5 py-2.5 sm:py-2 text-base sm:text-sm text-[#0B1F3A] bg-white placeholder:text-slate-400 transition-colors"
                       />
                     </div>
 
                     {/* Đồng ý chính sách xử lý dữ liệu cá nhân */}
                     <div className="sm:col-span-2 pt-0.5">
-                      <label className="flex items-start gap-2.5 cursor-pointer">
+                      <label className="flex items-start gap-2.5 py-1 cursor-pointer">
                         <input
                           id="lead-consent"
                           name="consent"
@@ -689,9 +693,9 @@ export function RegistrationFormSection({
                           onChange={(e) => updateField('consent', e.target.checked)}
                           aria-invalid={Boolean(fieldErrors.consent)}
                           aria-describedby={fieldErrors.consent ? 'err-consent' : undefined}
-                          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
+                          className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
                         />
-                        <span className="text-xs text-slate-600 leading-snug">
+                        <span className="text-[13px] sm:text-xs text-slate-600 leading-relaxed sm:leading-snug">
                           Tôi đồng ý cho phép thu thập và xử lý dữ liệu cá nhân (họ tên, số điện
                           thoại, địa chỉ lắp đặt) nhằm mục đích tư vấn và triển khai dịch vụ Internet
                           VNPT theo{' '}
@@ -717,7 +721,7 @@ export function RegistrationFormSection({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] disabled:bg-[#0066B3]/60 rounded-lg transition-colors duration-150 cursor-pointer"
+                      className="hover-btn w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 text-[15px] sm:text-sm font-semibold text-white bg-[#0066B3] hover:bg-[#003B71] disabled:bg-[#0066B3]/60 rounded-lg cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

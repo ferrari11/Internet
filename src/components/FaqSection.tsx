@@ -39,15 +39,15 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="cau-hoi-thuong-gap" className="py-16 sm:py-20 lg:py-24 bg-[#F5F9FC] border-t border-slate-200/80 scroll-mt-20">
+    <section id="cau-hoi-thuong-gap" className="py-12 sm:py-20 lg:py-24 bg-[#F5F9FC] border-t border-slate-200/80 scroll-mt-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="text-center mb-12">
-            <p className="text-sm font-medium text-[#0066B3] mb-2">Giải đáp thắc mắc</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#003B71]">
+          <div className="text-center mb-8 sm:mb-12">
+            <p className="text-[13px] sm:text-sm font-medium text-[#0066B3] mb-1.5 sm:mb-2">Giải đáp thắc mắc</p>
+            <h2 className="text-[22px] sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#003B71]">
               Câu hỏi thường gặp
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600">
+            <p className="mt-2.5 sm:mt-3 text-[15px] sm:text-base text-slate-600">
               Những thông tin quan trọng về thủ tục, chi phí và quy trình lắp đặt Internet cáp quang VNPT.
             </p>
           </div>
@@ -66,12 +66,12 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left text-base sm:text-lg font-semibold text-[#003B71] hover:text-[#0066B3] transition-colors cursor-pointer"
+                    className="group w-full min-h-[52px] py-4 sm:py-5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-4 text-left text-[15px] sm:text-lg font-semibold text-[#003B71] hover:text-[#0066B3] hover:bg-white/70 transition-colors duration-150 cursor-pointer"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#0066B3] shrink-0 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180' : ''
+                      className={`w-5 h-5 text-[#0066B3] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : 'group-hover:translate-y-0.5'
                       }`}
                       aria-hidden="true"
                     />
@@ -80,7 +80,7 @@ export function FaqSection() {
                 {isOpen && (
                   <div
                     id={panelId}
-                    className="pb-5 pr-8 text-sm sm:text-base text-slate-600 leading-relaxed"
+                    className="pb-5 pr-4 sm:pr-8 text-sm sm:text-base text-slate-600 leading-relaxed"
                   >
                     {item.answer}
                   </div>

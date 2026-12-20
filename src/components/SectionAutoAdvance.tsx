@@ -326,28 +326,28 @@ export function SectionAutoAdvance({ disabled = false }: SectionAutoAdvanceProps
   return (
     <div
       data-autoscroll-control="true"
-      className="fixed right-4 bottom-16 md:bottom-5 z-40"
+      className="fixed right-3 bottom-[68px] md:right-4 md:bottom-5 z-40"
     >
       <button
         type="button"
         onClick={handleTogglePlay}
         aria-label={isPlaying ? 'Tạm dừng tự động trượt trang' : 'Tiếp tục tự động trượt trang'}
-        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#003B71]/92 hover:bg-[#003B71] text-white text-xs font-medium shadow-md border border-white/15 backdrop-blur-xs transition-colors cursor-pointer"
+        className="hover-btn inline-flex items-center justify-center gap-2 w-10 h-10 sm:w-auto sm:h-auto sm:min-h-[38px] sm:px-3.5 sm:py-2 rounded-full sm:rounded-lg bg-[#003B71]/92 hover:bg-[#003B71] text-white text-xs font-medium shadow-md border border-white/15 backdrop-blur-xs cursor-pointer"
       >
         {isPlaying ? (
           <>
-            <Pause className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
-            <span>Tạm dừng trượt</span>
+            <Pause className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+            <span className="hidden sm:inline">Tạm dừng trượt</span>
             {direction === 'down' ? (
-              <ArrowDown className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+              <ArrowDown className="hidden sm:block w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
             ) : (
-              <ArrowUp className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+              <ArrowUp className="hidden sm:block w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
             )}
           </>
         ) : (
           <>
-            <Play className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
-            <span>Tự động trượt</span>
+            <Play className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#7DD3FC] translate-x-0.5 sm:translate-x-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Tự động trượt</span>
           </>
         )}
       </button>

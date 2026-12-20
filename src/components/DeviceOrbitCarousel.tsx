@@ -342,7 +342,7 @@ export function DeviceOrbitCarousel({
         data-orbit-stage=""
         data-orbit-paused={isPaused ? 'true' : 'false'}
         aria-roledescription="carousel"
-        aria-label="Vòng xoay hệ sinh thái thiết bị kết nối VNPT"
+        aria-label="Vòng xoay thiết bị Wi-Fi và cáp quang VNPT"
         className={`relative w-full overflow-hidden ${
           isHero
             ? 'h-[272px] sm:h-[292px] lg:h-[304px]'
@@ -393,17 +393,17 @@ export function DeviceOrbitCarousel({
       </div>
 
       {/* Minimal Orbit Controls */}
-      <div className="mt-1.5 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={() => handleManualStep(1)}
           aria-label="Xoay sang thiết bị trước"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#F4F8FC] inline-flex items-center justify-center transition-colors cursor-pointer"
+          className="hover-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#F4F8FC] inline-flex items-center justify-center cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-1.5" role="tablist" aria-label="Chọn thiết bị nổi bật">
+        <div className="flex items-center gap-2" role="tablist" aria-label="Chọn thiết bị nổi bật">
           {items.map((device, idx) => {
             const active = idx === activeIndex;
             return (
@@ -414,8 +414,8 @@ export function DeviceOrbitCarousel({
                 aria-selected={active}
                 aria-label={`Xem ${device.name}`}
                 onClick={() => handleSelectIndex(idx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  active ? 'w-6 bg-[#0066B3]' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                className={`h-2.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  active ? 'w-7 sm:w-6 bg-[#0066B3]' : 'w-2.5 sm:w-2 bg-slate-300 hover:bg-slate-400'
                 }`}
               />
             );
@@ -426,7 +426,7 @@ export function DeviceOrbitCarousel({
           type="button"
           onClick={() => handleManualStep(-1)}
           aria-label="Xoay sang thiết bị tiếp theo"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#F4F8FC] inline-flex items-center justify-center transition-colors cursor-pointer"
+          className="hover-btn w-10 h-10 sm:w-9 sm:h-9 rounded-lg border border-slate-200 bg-white text-[#003B71] hover:border-[#0066B3]/50 hover:bg-[#F4F8FC] inline-flex items-center justify-center cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -435,7 +435,7 @@ export function DeviceOrbitCarousel({
           type="button"
           onClick={handleTogglePause}
           aria-label={isPaused ? 'Tiếp tục xoay vòng tròn ngay' : 'Tạm dừng xoay vòng tròn 45 giây'}
-          className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-[#0066B3] hover:border-[#0066B3]/50 hover:bg-[#F4F8FC] inline-flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer tabular-nums"
+          className="hover-btn h-10 sm:h-9 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-[#0066B3] hover:border-[#0066B3]/50 hover:bg-[#F4F8FC] inline-flex items-center justify-center gap-1.5 text-xs font-medium cursor-pointer tabular-nums"
         >
           {isPaused ? (
             <>

@@ -49,24 +49,30 @@ export function PackagesSection({
         <ScrollReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
             <div className="max-w-2xl">
-              <p className="text-xs sm:text-sm font-medium text-[#0066B3] mb-1">
+              <p className="text-[13px] sm:text-sm font-medium text-[#0066B3] mb-1">
                 Gói cước Internet cáp quang
               </p>
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-[#003B71] leading-tight">
+              <h2 className="text-[22px] sm:text-2xl lg:text-[28px] font-bold tracking-tight text-[#003B71] leading-snug">
                 Lựa chọn gói cước phù hợp nhu cầu sử dụng
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Gói cước thực tế tham khảo từ DigiShop VNPT — giá có thể thay đổi theo khu vực lắp đặt.
+              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                Giá tham khảo từ DigiShop VNPT, có thể thay đổi theo khu vực lắp đặt.
               </p>
             </div>
 
             <div
               role="tablist"
               aria-label="Lọc gói cước theo nhóm khách hàng"
-              className="inline-flex items-center p-1 bg-white border border-slate-200 rounded-lg self-start lg:self-auto max-w-full overflow-x-auto"
+              className="inline-flex items-center p-1 bg-white border border-slate-200 rounded-lg self-start lg:self-auto max-w-full overflow-x-auto no-scrollbar"
             >
               {SEGMENTS.map((tab) => {
                 const active = segment === tab.id;
+                const mobileLabel =
+                  tab.id === 'ALL'
+                    ? 'Tất cả'
+                    : tab.id === 'FAMILY'
+                      ? 'Gia đình'
+                      : 'Kinh doanh';
                 return (
                   <button
                     key={tab.id}
@@ -74,13 +80,14 @@ export function PackagesSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSegment(tab.id)}
-                    className={`px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[38px] sm:min-h-[34px] px-3 sm:px-3.5 py-1.5 text-[13px] sm:text-sm font-medium rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#0066B3] text-white'
+                        ? 'bg-[#0066B3] text-white shadow-xs'
                         : 'text-slate-600 hover:text-[#003B71] hover:bg-slate-50'
                     }`}
                   >
-                    {tab.label}
+                    <span className="sm:hidden">{mobileLabel}</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
                   </button>
                 );
               })}
@@ -128,12 +135,12 @@ export function PackagesSection({
               return (
                 <div
                   key={pkg.package_code}
-                  className="shrink-0 snap-start w-[85%] sm:w-[70%] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] flex"
+                  className="shrink-0 snap-start w-[88%] min-[400px]:w-[82%] sm:w-[70%] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] flex"
                 >
                   <ScrollReveal delayMs={Math.min(idx, 3) * 85} className="w-full h-full">
                     <article
                       data-testid={`package-card-${pkg.package_code}`}
-                      className={`h-full relative rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-colors duration-150 ${
+                      className={`h-full relative rounded-xl p-4 sm:p-5 flex flex-col justify-between hover-lift ${
                         isHighlighted
                           ? 'bg-[#003B71] text-white border border-[#003B71]'
                           : isSelected
@@ -149,7 +156,7 @@ export function PackagesSection({
                           }`}
                         >
                           <span className="truncate">
-                            {pkg.segment === 'BUSINESS' ? 'Doanh nghiệp nhỏ' : 'Gia đình & Cá nhân'}
+                            {pkg.segment === 'BUSINESS' ? 'Kinh doanh & DN nhỏ' : 'Gia đình & Cá nhân'}
                           </span>
                           <span className="shrink-0 tabular-nums">
                             {pkg.package_code}
@@ -232,7 +239,7 @@ export function PackagesSection({
                         </p>
 
                         {/* Compact Structured Telecom Spec List */}
-                        <dl className="mt-2.5 space-y-1.5 text-xs leading-snug">
+                        <dl className="mt-3 sm:mt-2.5 space-y-1.5 text-[13px] sm:text-xs leading-snug">
                           <div className="line-clamp-2" title={pkg.equipment}>
                             <dt
                               className={`inline font-semibold ${
@@ -292,7 +299,7 @@ export function PackagesSection({
                           type="button"
                           onClick={() => onSelectPackage(pkg, 'card')}
                           aria-label={`Đăng ký gói ${pkg.package_name}`}
-                          className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                          className={`hover-btn w-full inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[42px] px-4 py-2.5 text-[15px] sm:text-sm font-semibold rounded-lg whitespace-nowrap cursor-pointer ${
                             isHighlighted
                               ? 'bg-[#00AEEF] hover:bg-sky-300 text-[#002850]'
                               : 'bg-[#0066B3] hover:bg-[#003B71] text-white'
@@ -327,18 +334,18 @@ export function PackagesSection({
             <ScrollReveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
                 <div className="max-w-2xl">
-                  <p className="text-xs sm:text-sm font-medium text-[#0066B3] mb-1">
+                  <p className="text-[13px] sm:text-sm font-medium text-[#0066B3] mb-1">
                     Di động 4G / 5G VNPT
                   </p>
-                  <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-[#003B71] leading-tight">
+                  <h3 className="text-[22px] sm:text-2xl lg:text-[28px] font-bold tracking-tight text-[#003B71] leading-snug">
                     Gói cước SIM VinaPhone tốc độ cao
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Kết nối di động liền mạch với SIM vật lý hoặc eSIM VinaPhone — đăng ký kèm
-                    Internet cáp quang hoặc riêng lẻ.
+                  <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                    Đăng ký riêng hoặc kèm Internet cáp quang, hỗ trợ SIM vật lý và kích hoạt eSIM
+                    VinaPhone nhanh chóng.
                   </p>
                 </div>
-                <p className="text-xs font-medium text-slate-500 whitespace-nowrap">
+                <p className="text-xs font-medium text-slate-500 sm:whitespace-nowrap">
                   Hỗ trợ SIM vật lý · Kích hoạt eSIM nhanh chóng
                 </p>
               </div>
@@ -357,12 +364,12 @@ export function PackagesSection({
                 return (
                   <div
                     key={pkg.package_code}
-                    className="shrink-0 snap-start w-[85%] sm:w-[70%] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] flex"
+                    className="shrink-0 snap-start w-[88%] min-[400px]:w-[82%] sm:w-[70%] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] flex"
                   >
                     <ScrollReveal delayMs={Math.min(idx, 3) * 85} className="w-full h-full">
                       <article
                         data-testid={`sim-card-${pkg.package_code}`}
-                        className={`h-full relative rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-colors duration-150 ${
+                        className={`h-full relative rounded-xl p-4 sm:p-5 flex flex-col justify-between hover-lift ${
                           isHighlighted
                             ? 'bg-[#003B71] text-white border border-[#003B71]'
                             : isSelected
@@ -454,7 +461,7 @@ export function PackagesSection({
                           </p>
 
                           {/* Compact Structured SIM Spec List */}
-                          <dl className="mt-2.5 space-y-1.5 text-xs leading-snug">
+                          <dl className="mt-3 sm:mt-2.5 space-y-1.5 text-[13px] sm:text-xs leading-snug">
                             <div className="line-clamp-2" title={pkg.equipment}>
                               <dt
                                 className={`inline font-semibold ${
@@ -514,7 +521,7 @@ export function PackagesSection({
                             type="button"
                             onClick={() => onSelectPackage(pkg, 'card')}
                             aria-label={`Đăng ký ${pkg.package_name}`}
-                            className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                            className={`hover-btn w-full inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[42px] px-4 py-2.5 text-[15px] sm:text-sm font-semibold rounded-lg whitespace-nowrap cursor-pointer ${
                               isHighlighted
                                 ? 'bg-[#00AEEF] hover:bg-sky-300 text-[#002850]'
                                 : 'bg-[#0066B3] hover:bg-[#003B71] text-white'
