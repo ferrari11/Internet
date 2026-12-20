@@ -6,6 +6,11 @@
  * - Store secrets in Apps Script -> Project Settings -> Script Properties:
  *     1. VNPT_SHEET_ID    = <Your Private Google Spreadsheet ID>
  *     2. VNPT_API_SECRET  = <High-entropy shared secret matching server env GOOGLE_APPS_SCRIPT_SECRET>
+ *     3. ADMIN_NOTIFICATION_EMAIL (tùy chọn) = email nhận thông báo lead mới; nhiều địa chỉ cách nhau
+ *        bằng dấu phẩy. Bỏ trống → gửi về chính tài khoản Google sở hữu script.
+ * - Email thông báo gửi bằng MailApp (tài khoản sở hữu script). Sau khi cập nhật code cần chạy
+ *   hàm testLeadNotificationEmail() một lần để cấp quyền gửi mail, rồi Deploy → Manage deployments
+ *   → Edit → Version: New version (giữ nguyên URL Web App).
  * - Deploy as Web App: Execute as "Me", Access "Anyone" (called ONLY from your Express server proxy,
  *   never exposing VNPT_SHEET_ID or VNPT_API_SECRET to browser JavaScript).
  */
@@ -175,7 +180,18 @@ function doPost(e) {
       return jsonOutput_({ ok: true, data: handleGetConfig_() });
     }
     if (action === 'createLead') {
-      return jsonOutput_({ ok: true, data: handleCreateLead_(payload.lead || {}) });
+      var created = handleCreateLead_(payload.lead || {});
+      created.email_notified = created.duplicate ? false : notifyNewLead_(created.lead);
+      return jsonOutput_({ ok: true, data: created });
+    }
+    if (action === 'getEmailStatus') {
+      return jsonOutput_({ ok: true, data: getEmailStatus_() });
+    }
+    if (action === 'updateEmailSettings') {
+      return jsonOutput_({ ok: true, data: updateEmailSettings_(payload) });
+    }
+    if (action === 'sendTestEmail') {
+      return jsonOutput_({ ok: true, data: sendTestEmail_() });
     }
     if (action === 'listLeads') {
       return jsonOutput_({ ok: true, data: handleListLeads_() });
@@ -564,4 +580,247 @@ function jsonOutput_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
     ContentService.MimeType.JSON
   );
+}
+
+
+// ===================== EMAIL THÔNG BÁO LEAD MỚI =====================
+// Trạng thái lưu trong Script Properties:
+//   ADMIN_NOTIFICATION_EMAIL, EMAIL_NOTIFY_ENABLED ('true' | 'false'),
+//   EMAIL_SENT_COUNT, EMAIL_LAST_SENT_AT, EMAIL_LAST_ERROR
+
+var EMAIL_PROP_KEYS = {
+  RECIPIENT: 'ADMIN_NOTIFICATION_EMAIL',
+  ENABLED: 'EMAIL_NOTIFY_ENABLED',
+  SENT_COUNT: 'EMAIL_SENT_COUNT',
+  LAST_SENT_AT: 'EMAIL_LAST_SENT_AT',
+  LAST_ERROR: 'EMAIL_LAST_ERROR',
+};
+
+function getScriptOwnerEmail_() {
+  try {
+    return String(Session.getEffectiveUser().getEmail() || '');
+  } catch (e) {
+    return '';
+  }
+}
+
+function isValidEmailList_(value) {
+  var parts = String(value || '').split(',');
+  if (!parts.length) return false;
+  for (var i = 0; i < parts.length; i++) {
+    if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(parts[i].trim())) return false;
+  }
+  return true;
+}
+
+function getEmailStatus_() {
+  var props = PropertiesService.getScriptProperties();
+  var recipient = String(props.getProperty(EMAIL_PROP_KEYS.RECIPIENT) || '').trim();
+  var owner = getScriptOwnerEmail_();
+  return {
+    enabled: props.getProperty(EMAIL_PROP_KEYS.ENABLED) !== 'false',
+    recipientEmail: recipient || owner,
+    gmailReady: true,
+    connectedEmail: owner || null,
+    tokenExpired: false,
+    lastSentAt: props.getProperty(EMAIL_PROP_KEYS.LAST_SENT_AT) || null,
+    lastError: props.getProperty(EMAIL_PROP_KEYS.LAST_ERROR) || null,
+    sentCount: Number(props.getProperty(EMAIL_PROP_KEYS.SENT_COUNT) || 0),
+  };
+}
+
+function updateEmailSettings_(payload) {
+  var props = PropertiesService.getScriptProperties();
+  if (typeof payload.enabled === 'boolean') {
+    props.setProperty(EMAIL_PROP_KEYS.ENABLED, payload.enabled ? 'true' : 'false');
+  }
+  if (typeof payload.recipientEmail === 'string') {
+    var recipient = payload.recipientEmail.trim();
+    if (recipient && !isValidEmailList_(recipient)) {
+      throw new Error('Địa chỉ email nhận thông báo không hợp lệ.');
+    }
+    if (recipient) {
+      props.setProperty(EMAIL_PROP_KEYS.RECIPIENT, recipient);
+    } else {
+      props.deleteProperty(EMAIL_PROP_KEYS.RECIPIENT);
+    }
+  }
+  return getEmailStatus_();
+}
+
+function recordEmailResult_(errorMessage) {
+  var props = PropertiesService.getScriptProperties();
+  if (errorMessage) {
+    props.setProperty(EMAIL_PROP_KEYS.LAST_ERROR, String(errorMessage).slice(0, 300));
+    return;
+  }
+  props.setProperty(
+    EMAIL_PROP_KEYS.SENT_COUNT,
+    String(Number(props.getProperty(EMAIL_PROP_KEYS.SENT_COUNT) || 0) + 1)
+  );
+  props.setProperty(EMAIL_PROP_KEYS.LAST_SENT_AT, new Date().toISOString());
+  props.deleteProperty(EMAIL_PROP_KEYS.LAST_ERROR);
+}
+
+function escapeHtml_(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function stripCellQuote_(value) {
+  var s = String(value === undefined || value === null ? '' : value);
+  return s.charAt(0) === "'" ? s.slice(1) : s;
+}
+
+function formatVnTime_(iso) {
+  try {
+    return Utilities.formatDate(new Date(iso), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM/yyyy');
+  } catch (e) {
+    return String(iso || '');
+  }
+}
+
+function buildLeadEmail_(lead, cfg) {
+  var websiteName = cfg.website_name || 'VNPT Fiber Internet';
+  var hotline = cfg.hotline || '';
+  var name = stripCellQuote_(lead.full_name);
+  var phone = stripCellQuote_(lead.phone);
+  var pkgName = stripCellQuote_(lead.package_name || lead.package_code);
+  var address = [lead.installation_address, lead.ward, lead.province]
+    .map(stripCellQuote_)
+    .filter(function (p) { return p && p.trim(); })
+    .join(', ');
+  var note = stripCellQuote_(lead.note) || 'Không có';
+  var customerType = stripCellQuote_(lead.customer_type) || 'Hộ gia đình';
+  var time = formatVnTime_(lead.created_at);
+
+  var subject = '[' + websiteName + '] Đăng ký mới: ' + name + ' - ' + pkgName + ' (' + lead.lead_id + ')';
+  subject = subject.replace(/[\r\n]+/g, ' ');
+
+  var body = [
+    'KHÁCH HÀNG ĐĂNG KÝ TƯ VẤN MỚI - ' + websiteName,
+    '--------------------------------------------------',
+    'Mã đăng ký: ' + lead.lead_id,
+    'Thời gian: ' + time,
+    'Họ và tên: ' + name,
+    'Số điện thoại: ' + phone,
+    'Gói cước quan tâm: ' + pkgName + ' (' + stripCellQuote_(lead.package_code) + ')',
+    'Loại khách hàng: ' + customerType,
+    'Địa chỉ lắp đặt: ' + address,
+    'Ghi chú: ' + note,
+    'Nguồn: ' + (stripCellQuote_(lead.source) || 'landing_direct'),
+    '--------------------------------------------------',
+    hotline ? 'Hotline hỗ trợ: ' + hotline : '',
+  ].filter(function (l) { return l; }).join('\n');
+
+  var rows = [
+    ['Mã đăng ký', '<span style="color:#0066B3;font-weight:700;">' + escapeHtml_(lead.lead_id) + '</span>'],
+    ['Họ và tên', '<strong>' + escapeHtml_(name) + '</strong>'],
+    ['Số điện thoại', '<a href="tel:' + escapeHtml_(phone.replace(/[^\d+]/g, '')) + '" style="color:#0066B3;font-weight:700;text-decoration:none;">' + escapeHtml_(phone) + '</a>'],
+    ['Gói cước quan tâm', escapeHtml_(pkgName)],
+    ['Loại khách hàng', escapeHtml_(customerType)],
+    ['Địa chỉ lắp đặt', escapeHtml_(address)],
+    ['Ghi chú', escapeHtml_(note)],
+    ['Thời gian gửi', escapeHtml_(time)],
+  ];
+  var rowsHtml = rows.map(function (r) {
+    return '<tr><td style="padding:10px 12px;background:#F8FAFC;border:1px solid #e2e8f0;color:#475569;width:36%;font-weight:600;">' +
+      r[0] + '</td><td style="padding:10px 12px;border:1px solid #e2e8f0;color:#0B1F3A;">' + r[1] + '</td></tr>';
+  }).join('');
+
+  var htmlBody =
+    '<div style="margin:0;padding:24px;background:#F5F9FC;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;color:#0B1F3A;">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #dbe4ee;border-radius:12px;overflow:hidden;">' +
+    '<tr><td style="background:#003B71;padding:20px 24px;color:#ffffff;">' +
+    '<div style="font-size:12px;letter-spacing:0.4px;color:#7DD3FC;font-weight:600;text-transform:uppercase;">' + escapeHtml_(websiteName) + '</div>' +
+    '<h1 style="margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:700;">Có khách hàng đăng ký tư vấn mới</h1></td></tr>' +
+    '<tr><td style="padding:20px 24px;"><p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#334155;">' +
+    'Hệ thống vừa tiếp nhận một yêu cầu đăng ký mới từ trang landing page. Vui lòng liên hệ sớm để tư vấn gói cước và kiểm tra hạ tầng.</p>' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:14px;">' + rowsHtml + '</table></td></tr>' +
+    '<tr><td style="background:#F8FAFC;padding:14px 24px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">' +
+    'Email thông báo tự động từ hệ thống quản trị ' + escapeHtml_(websiteName) + (hotline ? ' · Hotline: ' + escapeHtml_(hotline) : '') + '.</td></tr>' +
+    '</table></div>';
+
+  return { subject: subject, body: body, htmlBody: htmlBody, name: websiteName };
+}
+
+/** Gửi email báo lead mới. Không bao giờ ném lỗi: lead đã được lưu thì vẫn trả thành công. */
+function notifyNewLead_(lead) {
+  try {
+    var status = getEmailStatus_();
+    if (!status.enabled) return false;
+    if (!status.recipientEmail || !isValidEmailList_(status.recipientEmail)) {
+      recordEmailResult_('Chưa cấu hình email nhận thông báo hợp lệ.');
+      return false;
+    }
+    var mail = buildLeadEmail_(lead, handleGetConfig_());
+    MailApp.sendEmail({
+      to: status.recipientEmail,
+      subject: mail.subject,
+      body: mail.body,
+      htmlBody: mail.htmlBody,
+      name: mail.name,
+    });
+    recordEmailResult_(null);
+    return true;
+  } catch (err) {
+    recordEmailResult_('Gửi email thất bại: ' + (err && err.message ? err.message : err));
+    try {
+      appendActivityLog_(lead.lead_id, 'EMAIL_FAILED', String(err && err.message ? err.message : err), 'system');
+    } catch (ignored) {}
+    return false;
+  }
+}
+
+function sendTestEmail_() {
+  var status = getEmailStatus_();
+  if (!status.recipientEmail || !isValidEmailList_(status.recipientEmail)) {
+    throw new Error('Chưa cấu hình email nhận thông báo hợp lệ.');
+  }
+  var cfg = handleGetConfig_();
+  var mail = buildLeadEmail_(
+    {
+      lead_id: 'VNPT-TEST-EMAIL',
+      created_at: new Date().toISOString(),
+      full_name: 'Khách hàng thử nghiệm',
+      phone: '0912345678',
+      province: 'Hà Nội',
+      ward: '',
+      installation_address: 'Địa chỉ thử nghiệm',
+      package_code: 'TEST',
+      package_name: 'Email kiểm tra cấu hình',
+      customer_type: 'Hộ gia đình',
+      note: 'Đây là email kiểm tra, không phải đăng ký thật.',
+      source: 'admin_test',
+    },
+    cfg
+  );
+  try {
+    MailApp.sendEmail({
+      to: status.recipientEmail,
+      subject: '[KIỂM TRA] ' + mail.subject,
+      body: mail.body,
+      htmlBody: mail.htmlBody,
+      name: mail.name,
+    });
+  } catch (err) {
+    recordEmailResult_('Gửi email thất bại: ' + (err && err.message ? err.message : err));
+    throw err;
+  }
+  recordEmailResult_(null);
+  return getEmailStatus_();
+}
+
+/**
+ * Chạy hàm này MỘT LẦN trong trình soạn thảo Apps Script để cấp quyền gửi email
+ * và kiểm tra cấu hình. Email kiểm tra sẽ được gửi tới địa chỉ nhận thông báo.
+ */
+function testLeadNotificationEmail() {
+  var status = sendTestEmail_();
+  Logger.log('Đã gửi email kiểm tra tới: ' + status.recipientEmail +
+    ' | Hạn mức còn lại hôm nay: ' + MailApp.getRemainingDailyQuota());
 }

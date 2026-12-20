@@ -12,25 +12,17 @@
  *   - Nếu không: gói cước & cấu hình lấy từ dữ liệu mẫu src/server/seedData.ts;
  *     đăng ký (lead) trả lỗi 503 vì không có nơi lưu – không giả vờ thành công.
  *
- * Cổng quản trị (/api/admin/*, /api/sheets/*) phụ thuộc file cục bộ và phiên trong bộ nhớ
- * của Express nên CHƯA được hỗ trợ trên Workers – trả 503 kèm thông báo rõ ràng.
+ * Cổng quản trị (/api/admin/*, /api/sheets/*): xem worker/admin.ts.
  */
 import { DEFAULT_SITE_CONFIG, SAMPLE_PACKAGES } from '../src/server/seedData.ts';
 import { SlidingWindowRateLimiter, validateLeadInput } from '../src/lib/validation.ts';
 import type { LeadFormInput, PackageItem, SiteConfig } from '../src/types/vnpt.ts';
-
-interface AssetsBinding {
-  fetch(request: Request): Promise<Response>;
-}
-
-interface Env {
-  ASSETS: AssetsBinding;
-  GOOGLE_APPS_SCRIPT_URL?: string;
-  GOOGLE_APPS_SCRIPT_SECRET?: string;
-}
+import { callAppsScript, getAppsScript, json, type Env } from './appsScript.ts';
+import { handleAdminApi } from './admin.ts';
 
 interface CreateLeadResult {
   duplicate?: boolean;
+  email_notified?: boolean;
   lead: {
     lead_id: string;
     created_at: string;
@@ -38,50 +30,8 @@ interface CreateLeadResult {
   };
 }
 
-const ALLOWED_APPS_SCRIPT_HOSTS = new Set(['script.google.com', 'script.googleusercontent.com']);
-
 // Giới hạn tần suất theo từng isolate (best-effort, giống server.ts: 10 lượt / 10 phút / IP).
 const leadRateLimiter = new SlidingWindowRateLimiter(10, 10 * 60 * 1000);
-
-const NO_STORE = { 'Cache-Control': 'no-store' };
-
-function json(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
-  return Response.json(data, { status, headers });
-}
-
-function getAppsScript(env: Env): { url: string; secret: string } | null {
-  const url = env.GOOGLE_APPS_SCRIPT_URL?.trim();
-  const secret = env.GOOGLE_APPS_SCRIPT_SECRET?.trim() || '';
-  if (!url || !secret) return null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== 'https:' || !ALLOWED_APPS_SCRIPT_HOSTS.has(parsed.hostname)) return null;
-  } catch {
-    return null;
-  }
-  return { url, secret };
-}
-
-async function callAppsScript<T>(
-  env: Env,
-  action: string,
-  payload: Record<string, unknown> = {},
-): Promise<T> {
-  const cfg = getAppsScript(env);
-  if (!cfg) throw new Error('Apps Script chưa được cấu hình.');
-
-  const res = await fetch(cfg.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action, secret: cfg.secret, payload }),
-    redirect: 'follow',
-  });
-  if (!res.ok) throw new Error(`Apps Script HTTP ${res.status}`);
-
-  const data = (await res.json()) as { ok?: boolean; error?: string; data?: T };
-  if (!data.ok) throw new Error(data.error || 'Apps Script trả về lỗi.');
-  return data.data as T;
-}
 
 function activeSamplePackages(): PackageItem[] {
   return SAMPLE_PACKAGES.filter((p) => p.is_active !== false).sort(
@@ -103,7 +53,7 @@ async function getPackages(env: Env): Promise<PackageItem[]> {
   return activeSamplePackages();
 }
 
-async function getConfig(env: Env): Promise<SiteConfig & { storage_mode: string }> {
+async function getConfig(env: Env): Promise<Omit<SiteConfig, 'storage_mode'> & { storage_mode: string }> {
   const mode = getAppsScript(env) ? 'google_sheets' : 'seed_data';
   if (mode === 'google_sheets') {
     try {
@@ -191,7 +141,7 @@ async function handleCreateLead(req: Request, env: Env): Promise<Response> {
         package_name: result.lead.package_name,
         duplicate,
         synced_to_sheets: true,
-        email_notified: false,
+        email_notified: Boolean(result.email_notified),
         message: duplicate
           ? 'Thông tin đăng ký của bạn đã được ghi nhận trước đó. Nhân viên VNPT sẽ liên hệ sớm nhất.'
           : 'Đăng ký tư vấn thành công! Thông tin của bạn đã được tiếp nhận, chuyên viên VNPT sẽ sớm liên hệ xác nhận.',
@@ -245,15 +195,7 @@ export default {
       }
 
       if (pathname.startsWith('/api/admin') || pathname.startsWith('/api/sheets')) {
-        return json(
-          {
-            success: false,
-            message:
-              'Cổng quản trị chưa được hỗ trợ trên bản triển khai Cloudflare. Vui lòng quản lý dữ liệu trực tiếp trên Google Sheet.',
-          },
-          503,
-          NO_STORE,
-        );
+        return await handleAdminApi(req, env, pathname);
       }
 
       return json({ success: false, message: 'Không tìm thấy endpoint API.' }, 404);
