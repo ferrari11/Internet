@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Mail, PhoneCall } from 'lucide-react';
+import { ArrowRight, PhoneCall } from 'lucide-react';
 import type { SiteConfig } from '../types/vnpt.ts';
 import { VnptLogo } from './VnptLogo.tsx';
 import { ScrollReveal } from './ScrollReveal.tsx';
@@ -33,7 +33,7 @@ export function FinalCtaAndFooter({
               {!imgErr && (
                 <img
                   src={CLOSING_BG_URL}
-                  alt="Kết nối Internet cáp quang VNPT tốc độ cao"
+                  alt="Kết nối Internet cáp quang tốc độ cao"
                   referrerPolicy="no-referrer"
                   onError={() => setImgErr(true)}
                   className="w-full h-full object-cover opacity-20"
@@ -136,15 +136,6 @@ export function FinalCtaAndFooter({
                   >
                     <PhoneCall className="w-4 h-4 text-[#00AEEF]" aria-hidden="true" />
                     <span>Hotline tư vấn: {config.hotline}</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${config.business_email}`}
-                    className="inline-flex items-center gap-2 hover:text-white"
-                  >
-                    <Mail className="w-4 h-4 text-[#00AEEF]" aria-hidden="true" />
-                    <span>{config.business_email}</span>
                   </a>
                 </li>
                 <li className="pt-2 flex flex-wrap gap-x-5 gap-y-2">

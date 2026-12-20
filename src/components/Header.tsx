@@ -26,7 +26,7 @@ export function Header({ hotline, onRegisterClick }: HeaderProps) {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#trang-chu"
-          aria-label="VNPT Fiber Internet - Trang chủ"
+          aria-label="Lắp Mạng Internet - Trang chủ"
           className="flex items-center focus-visible:rounded-md whitespace-nowrap shrink-0"
         >
           <VnptLogo />

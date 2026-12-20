@@ -30,7 +30,7 @@ export function VnptLogo({ inverted = false, className = '' }: VnptLogoProps) {
         />
       </svg>
       <span className={`text-xl font-bold tracking-tight leading-none ${textColor}`}>
-        VNPT
+        INTERNET CÁP QUANG
       </span>
     </span>
   );

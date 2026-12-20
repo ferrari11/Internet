@@ -24,7 +24,7 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
         {!imageError ? (
           <img
             src={HERO_IMAGE_URL}
-            alt="Gia đình Việt Nam trải nghiệm Internet cáp quang VNPT tốc độ cao cùng thiết bị Wi-Fi hiện đại"
+            alt="Gia đình Việt Nam trải nghiệm Internet cáp quang tốc độ cao cùng thiết bị Wi-Fi hiện đại"
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
             className="w-full h-full object-cover object-right md:object-[76%_28%]"
@@ -46,11 +46,11 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8 sm:pt-9 sm:pb-10 lg:pt-11 lg:pb-11">
         <div className="max-w-xl lg:max-w-[600px]">
           <p className="text-xs sm:text-sm font-medium text-[#0066B3] mb-2.5">
-            Internet Cáp Quang VNPT · Giải pháp kết nối gia đình &amp; doanh nghiệp
+            Internet Cáp Quang · Giải pháp kết nối gia đình &amp; doanh nghiệp
           </p>
 
           <h1 className="text-[clamp(1.9rem,3.4vw,2.95rem)] font-bold leading-[1.14] tracking-[-0.025em] text-[#003B71]">
-            <span className="block">Internet VNPT –</span>
+            <span className="block">Internet Cáp Quang –</span>
             <span className="block text-[#0066B3]">Kết nối không giới hạn</span>
           </h1>
 
@@ -84,7 +84,7 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
             <div className="mt-5 md:hidden rounded-xl overflow-hidden border border-slate-200 bg-white">
               <img
                 src={HERO_IMAGE_URL}
-                alt="Gia đình Việt Nam trải nghiệm Internet cáp quang VNPT tốc độ cao cùng thiết bị Wi-Fi hiện đại"
+                alt="Gia đình Việt Nam trải nghiệm Internet cáp quang tốc độ cao cùng thiết bị Wi-Fi hiện đại"
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}
                 className="w-full aspect-[16/10] object-cover object-right"
@@ -96,9 +96,9 @@ export function HeroSection({ onRegisterClick, onViewPackagesClick }: HeroSectio
           <div className="mt-5 pt-3.5 border-t border-slate-300/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm font-medium text-slate-600">
             <span>Hạ tầng cáp quang đồng bộ</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
-            <span>Thương hiệu viễn thông VNPT</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
             <span>Tư vấn &amp; khảo sát miễn phí</span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            
           </div>
         </div>
 
